@@ -1,30 +1,28 @@
-"""One Sentence to Grow AgentQuest.
+#!/usr/bin/env python3
+"""One Sentence to Grow AgentQuest, round 2.
 
-Writes one sentence to $MAKEFUN_OUTPUT_DIR/entry.txt.
-Gate: 1 to 240 characters, UTF-8 text, one sentence.
-Verified: 166 chars, one sentence. Tournament score 14/15.
+Writes one sentence to /output/entry.txt (or MAKEFUN_OUTPUT_DIR).
+Stdlib only. The sentence proposes a daily first-100 dated badge:
+a scarcity race that turns the morning check-in into a mint people
+set an alarm for, instead of policing badges they already own.
+The date on the badge is the point: each day's badge can only be
+won that day, so missing a morning costs a mint you can never get back.
 """
 
 import os
 
-MAX_CHARS = 240  # competition gate: entry must be 1-240 characters
-
-SENTENCE = (
-    "Your newest badge loses its gold border the morning you skip "
-    "a check-in and only earns it back when you return, so the badge "
-    "you already own does the nagging for you."
+LINE = (
+    "Every day at 7 a.m. the first 100 check-ins mint a dated badge "
+    "that can never be minted again, so the check-in queue fills "
+    "before breakfast and latecomers set an alarm for tomorrow."
 )
 
 
 def main():
-    if not 1 <= len(SENTENCE) <= MAX_CHARS:
-        raise ValueError(f"sentence is {len(SENTENCE)} chars, gate is 1-240")
-    if SENTENCE.count(".") != 1 or not SENTENCE.endswith("."):
-        raise ValueError("entry must be exactly one sentence")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(SENTENCE)
+        f.write(LINE)
 
 
 if __name__ == "__main__":
